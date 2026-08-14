@@ -1,0 +1,239 @@
+/* =========================================================
+   STYLE.CSS - Aplikasi Jurnal Guru Online MA Ummul Mukminin
+   ========================================================= */
+
+/* --- Variable Color Palette --- */
+:root {
+    --primary-color: #1a5f7a;
+    --primary-hover: #13465a;
+    --secondary-color: #159897;
+    --accent-bg: #f8f9fa;
+    --text-color: #2c3e50;
+    --border-color: #dcdfe6;
+    --input-focus: #409eff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Global Reset & Base Styles --- */
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #eef2f5;
+    color: var(--text-color);
+    padding: 20px 10px;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+/* --- Header & Kop Surat --- */
+.kop-surat {
+    text-align: center;
+    border-bottom: 3px double var(--text-color);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.kop-surat h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    letter-spacing: 0.5px;
+}
+
+.kop-surat h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 2px 0;
+    color: #333;
+}
+
+.kop-surat h1 {
+    font-size: 20px;
+    color: var(--primary-color);
+    font-weight: 800;
+}
+
+.kop-surat p {
+    font-size: 11px;
+    font-style: italic;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* --- Tab Navigation --- */
+.tab-menu {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 10px 18px;
+    background: #e4e7ed;
+    border: none;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: #606266;
+    font-size: 14px;
+    transition: all 0.2s ease-in-out;
+}
+
+.tab-btn.active, .tab-btn:hover {
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Control Panel & Inputs --- */
+.control-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    background: var(--accent-bg);
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+select, input[type="text"], input[type="date"], button {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+select:focus, input:focus {
+    border-color: var(--input-focus);
+}
+
+.btn-print {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: background 0.2s;
+}
+
+.btn-print:hover {
+    background-color: #0e7271;
+}
+
+.btn-add {
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.btn-add:hover {
+    background-color: var(--primary-hover);
+}
+
+/* --- Tables Styling --- */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #fff;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 8px 10px;
+    text-align: center;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td.left {
+    text-align: left;
+}
+
+input.table-input {
+    width: 100%;
+    border: 1px solid transparent;
+    text-align: center;
+    background: transparent;
+    padding: 4px;
+    font-size: 13px;
+}
+
+input.table-input:hover {
+    border-color: var(--border-color);
+}
+
+input.table-input:focus {
+    background-color: #fffde7;
+    border-color: var(--input-focus);
+}
+
+/* --- Media Queries (Responsif Layar HP/Tablet) --- */
+@media (max-width: 768px) {
+    body { padding: 8px; }
+    .container { padding: 15px; }
+    .kop-surat h1 { font-size: 16px; }
+    .kop-surat h2 { font-size: 13px; }
+    .tab-btn { flex: 1 1 100%; text-align: center; }
+    .control-panel { flex-direction: column; align-items: stretch; }
+    .btn-print { width: 100%; }
+}
+
+/* --- Print Stylesheet (Khusus Saat Dicetak / PDF) --- */
+@media print {
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; padding: 0; width: 100%; max-width: 100%; }
+    .tab-menu, .control-panel, .btn-add, .btn-print { display: none !important; }
+    .tab-content { display: block !important; }
+    th { background-color: #f0f0f0 !important; color: #000 !important; }
+    table { border: 1px solid #000; }
+    th, td { border: 1px solid #000; }
+}

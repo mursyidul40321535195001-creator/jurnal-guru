@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Jurnal Mengajar Online</title>
+    
+    <!-- MENGHUBUNGKAN FILE CSS BERKAS SEBELAH -->
+    <link rel="stylesheet" href="style.css">le>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header Kop Surat -->
+    <div class="kop-surat">
+        <h3>PONDOK PESANTREN PUTERI UMMUL MUKMININ</h3>
+        <h2>AISYIYAH WILAYAH SULAWESI SELATAN</h2>
+        <h1>MA UMMUL MUKMININ MAKASSAR</h1>
+        <p>Jln. KH Jabbar Asyiri Kel PAI Kec. Biringkanayya Kota Makassar. Kode Pos 90242. Website: www.pppum.sch.id</p>
+    </div>
+
+    <!-- Tab Navigasi -->
+    <div class="tab-menu">
+        <button class="tab-btn active" onclick="switchTab('hadir')">📋 Daftar Hadir</button>
+        <button class="tab-btn" onclick="switchTab('nilai')">📊 Analisis Nilai</button>
+        <button class="tab-btn" onclick="switchTab('jurnal')">📖 Jurnal Harian (LCKH)</button>
+    </div>
+
+    <!-- PANEL 1: DAFTAR HADIR -->
+    <div id="tab-hadir" class="tab-content active">
+        <div class="control-panel">
+            <div>
+                <label for="kelas-select"><b>Pilih Kelas:</b> </label>
+                <select id="kelas-select" onchange="loadDaftarHadir()">
+                    <option value="X-1">Kelas X-1</option>
+                    <option value="X-2">Kelas X-2</option>
+                    <option value="X-3">Kelas X-3</option>
+                </select>
+            </div>
+            <button class="btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        </div>
+
+        <h3 id="judul-hadir" style="text-align: center; margin-bottom: 10px;">DAFTAR HADIR SISWA - KELAS X-1</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2">URT</th>
+                        <th rowspan="2">NIS</th>
+                        <th rowspan="2">NAMA SISWA</th>
+                        <th colspan="5">TANGGAL TATAP MUKA</th>
+                        <th colspan="3">ALASAN TIDAK HADIR</th>
+                        <th rowspan="2">HADIR</th>
+                        <th rowspan="2">%</th>
+                    </tr>
+                    <tr>
+                        <th>TM 1</th><th>TM 2</th><th>TM 3</th><th>TM 4</th><th>TM 5</th>
+                        <th>S</th><th>I</th><th>A</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-hadir">
+                    <!-- Data siswa diisi otomatis via Javascript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PANEL 2: ANALISIS NILAI -->
+    <div id="tab-nilai" class="tab-content">
+        <div class="control-panel">
+            <div>
+                <label for="kelas-nilai-select"><b>Pilih Kelas:</b> </label>
+                <select id="kelas-nilai-select" onchange="loadAnalisisNilai()">
+                    <option value="X-1">Kelas X-1</option>
+                    <option value="X-2">Kelas X-2</option>
+                    <option value="X-3">Kelas X-3</option>
+                </select>
+            </div>
+            <button class="btn-print" onclick="window.print()">🖨️ Cetak Analisis Nilai</button>
+        </div>
+
+        <h3 id="judul-nilai" style="text-align: center; margin-bottom: 10px;">ANALISIS PEROLEHAN HASIL ASESMEN - KELAS X-1</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2">URT</th>
+                        <th rowspan="2">NIS</th>
+                        <th rowspan="2">NAMA SISWA</th>
+                        <th colspan="5">FORMATIF</th>
+                        <th colspan="5">SUMATIF</th>
+                        <th rowspan="2">RATA-RATA</th>
+                    </tr>
+                    <tr>
+                        <th>F1</th><th>F2</th><th>F3</th><th>F4</th><th>F5</th>
+                        <th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-nilai">
+                    <!-- Data nilai diisi via Javascript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PANEL 3: JURNAL HARIAN -->
+    <div id="tab-jurnal" class="tab-content">
+        <div class="control-panel">
+            <h4>JURNAL MENGAJAR (LCKH) SEMESTER GANJIL & GENAP TAHUN AJARAN 2026/2027</h4>
+            <button class="btn-print" onclick="window.print()">🖨️ Cetak Jurnal</button>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <button style="background: var(--primary-color); color: white; cursor: pointer;" onclick="tambahBarisJurnal()">+ Tambah Baris Jurnal</button>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">NO</th>
+                        <th style="width: 130px;">HARI / TANGGAL</th>
+                        <th style="width: 100px;">KELAS</th>
+                        <th>POKOK BAHASAN / MATERI</th>
+                        <th style="width: 180px;">HASIL</th>
+                        <th>KET / TINDAK LANJUT</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-jurnal">
+                    <tr>
+                        <td>1</td>
+                        <td><input type="date" style="width: 100%;"></td>
+                        <td>
+                            <select style="width: 100%;">
+                                <option>X-1</option>
+                                <option>X-2</option>
+                                <option>X-3</option>
+                            </select>
+                        </td>
+                        <td><input type="text" class="table-input" placeholder="Isi Pokok Bahasan..."></td>
+                        <td>
+                            <select style="width: 100%;">
+                                <option>SELESAI</option>
+                                <option>BELUM SELESAI</option>
+                            </select>
+                        </td>
+                        <td><input type="text" class="table-input" placeholder="Tindak lanjut..."></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- --- JAVASCRIPT --- -->
+<script>
+    // Data Siswa Berdasarkan File Excel
+    const dataSiswa = {
+        'X-1': [
+            { nis: '0327261040', nama: 'A. Salhijri Nadhifa Sulthana Alam' },
+            { nis: '0327261041', nama: 'Afiyfah Zhafratunnisa' },
+            { nis: '0327261042', nama: 'Ameerah Khalilah Tompe' },
+            { nis: '0327261043', nama: 'Amirah Dzakirah Athallah Arham' },
+            { nis: '0327261044', nama: 'Andi Atika Zahra Ratifa' },
+            { nis: '0327261045', nama: 'Andi Ayura Nurhumaerah' },
+            { nis: '0327261046', nama: 'Andi Hesti Nupiarma' },
+            { nis: '0327261047', nama: 'Athilah Zahirah Azyan' }
+        ],
+        'X-2': [
+            { nis: '0327261063', nama: 'Ain Zahra Iffah' },
+            { nis: '0327261064', nama: 'Aisha mughny Shaliha' },
+            { nis: '0327261065', nama: 'Alifah Ismail' },
+            { nis: '0327261066', nama: 'Andi Fakhirah Batari M.' },
+            { nis: '0327261067', nama: 'Andi Syafira Nuradillah' },
+            { nis: '0327261068', nama: 'Aqilah Ramadhani' },
+            { nis: '0327261069', nama: 'Ashila Ainun Khalila Alim' },
+            { nis: '0327261070', nama: 'Ayuni Ashila Ayyub' }
+        ],
+        'X-3': [
+            { nis: '0327260985', nama: 'Athirah Assyifa' },
+            { nis: '0327260986', nama: 'Aira Zaahirah Jushar' },
+            { nis: '0327260987', nama: 'Annisah Febriana Arsyad' },
+            { nis: '0327260988', nama: 'Arina Putri Zaurah' },
+            { nis: '0327260989', nama: 'Firzanah Ghaisani. T' },
+            { nis: '0327260990', nama: 'Hamidahtul Huriyah Nurunnisa' },
+            { nis: '0327260991', nama: 'Jihan Aqilah Nur Ali' },
+            { nis: '0327260992', nama: 'Jihan Talita Ulfa' }
+        ]
+    };
+
+    // Fungsi Pindah Tab
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+        event.target.classList.add('active');
+        document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    // Load Daftar Hadir
+    function loadDaftarHadir() {
+        const kelas = document.getElementById('kelas-select').value;
+        document.getElementById('judul-hadir').innerText = 'DAFTAR HADIR SISWA - KELAS ' + kelas;
+        const tbody = document.getElementById('tbody-hadir');
+        tbody.innerHTML = '';
+
+        dataSiswa[kelas].forEach((siswa, index) => {
+            const row = `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${siswa.nis}</td>
+                    <td class="left">${siswa.nama}</td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="number" class="table-input" value="0" min="0" style="width:40px;"></td>
+                    <td><input type="number" class="table-input" value="0" min="0" style="width:40px;"></td>
+                    <td><input type="number" class="table-input" value="0" min="0" style="width:40px;"></td>
+                    <td>5</td>
+                    <td><b>100%</b></td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+
+    // Load Analisis Nilai
+    function loadAnalisisNilai() {
+        const kelas = document.getElementById('kelas-nilai-select').value;
+        document.getElementById('judul-nilai').innerText = 'ANALISIS PEROLEHAN HASIL ASESMEN - KELAS ' + kelas;
+        const tbody = document.getElementById('tbody-nilai');
+        tbody.innerHTML = '';
+
+        dataSiswa[kelas].forEach((siswa, index) => {
+            const row = `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${siswa.nis}</td>
+                    <td class="left">${siswa.nama}</td>
+                    <td><input type="number" class="table-input" placeholder="0"></td>
+                    <td><input type="number" class="table-input" placeholder="0"></td>
+                    <td><input type="number" class="table-input" placeholder="0"></td>
+                    <td><input type="number" class="table-input" placeholder="0"></td>
+                    <td><input type="number" class="table-input" placeholder="0"></td>
+                    <td><input type="number" class="table-input" placeholder="0"></td>
+                    <td><input type="number" class="table-input" placeholder="0"></td>
+                    <td><input type="number" class="table-input" placeholder="0"></td>
+                    <td><input type="number" class="table-input" placeholder="0"></td>
+                    <td><input type="number" class="table-input" placeholder="0"></td>
+                    <td><b>-</b></td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+
+    // Tambah Baris Jurnal
+    let nomorJurnal = 1;
+    function tambahBarisJurnal() {
+        nomorJurnal++;
+        const tbody = document.getElementById('tbody-jurnal');
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${nomorJurnal}</td>
+            <td><input type="date" style="width: 100%;"></td>
+            <td>
+                <select style="width: 100%;">
+                    <option>X-1</option>
+                    <option>X-2</option>
+                    <option>X-3</option>
+                </select>
+            </td>
+            <td><input type="text" class="table-input" placeholder="Isi Pokok Bahasan..."></td>
+            <td>
+                <select style="width: 100%;">
+                    <option>SELESAI</option>
+                    <option>BELUM SELESAI</option>
+                </select>
+            </td>
+            <td><input type="text" class="table-input" placeholder="Tindak lanjut..."></td>
+        `;
+        tbody.appendChild(row);
+    }
+
+    // Inisialisasi awal saat halaman dibuka
+    window.onload = function() {
+        loadDaftarHadir();
+        loadAnalisisNilai();
+    };
+</script>
+
+</body>
+</html>
